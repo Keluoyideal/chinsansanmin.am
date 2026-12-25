@@ -120,6 +120,10 @@ textarea.memo{min-height:84px;margin-top:0}
 .item .who{margin-left:auto;flex:none;font-style:normal;font-size:.72rem;color:var(--muted);white-space:nowrap;padding-top:3px}
 .icebar{position:fixed;left:16px;right:16px;top:calc(8px + env(safe-area-inset-top,0px));z-index:9;max-width:528px;margin:0 auto;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:12px;padding:10px 12px;font-weight:700;font-size:.95rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .icebar .ghost{font-size:.8rem;padding:3px 10px}
+.chip.add{border-style:dashed;color:var(--accent)}
+.chip.custom{border-style:dashed}
+.addrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.addrow input{font-size:16px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--fg);width:8em}
 .olist{list-style:none;padding:0;margin:8px 2px 0;font-size:13px;color:var(--muted);display:grid;gap:3px}
 .olist b{color:var(--fg)}
 .up{color:var(--accent)} .down{color:var(--warn)}
@@ -311,7 +315,7 @@ function applyWeekly(){
 }
 function fmtISO(k){return `20${k.slice(0,2)}-${k.slice(2,4)}-${k.slice(4,6)}`}
 
-const STAFF=["力瑜","予諠","Jessie","Vicky","晨蕊","以馨","小唐","田祈","ㄍㄨㄣ","微媛","小潔","庭瑋"];
+const STAFF=["力瑜","予諠","Vicky","晨蕊","以馨","小唐","田祈","ㄍㄨㄣ","微媛","小潔","庭瑋"];
 // 順序：水梨、蘋果，其他照熱銷程度（日均用量）排
 const JUICE=["水梨","蘋果","水蜜桃","甘蔗","柳丁","椪柑","紅柚","檸檬","芭樂"]; // 芭樂新加入，還沒有叫貨規則
 const COLD=["鮮奶","多多","鮮奶油","荔枝","冬露","燕麥奶","糖桶"];
@@ -687,12 +691,32 @@ $("t-flow").onclick=()=>tab("flow");$("t-period").onclick=()=>tab("period");$("t
 // 主要填表人（單選）＋共同填表人（可多選）
 function fillerList(v){return String(v||"").split(/[、,，\s]+/).filter(Boolean)}
 function chipHTML(names,pick,disabled){return names.map(n=>`<button type="button" class="chip" data-n="${esc(n)}" aria-pressed="${pick.includes(n)}"${disabled.includes(n)?" disabled":""}>${esc(n)}</button>`).join("")}
+// 共同填表人可以自己新增名字（例如支援的同事），這支手機會記住，下次也會出現
+function extraStaff(){try{return JSON.parse(localStorage.getItem("extraStaff")||"[]")}catch(e){return []}}
+function saveExtra(list){try{localStorage.setItem("extraStaff",JSON.stringify(list))}catch(e){}}
+let addingHelper=false;
 function setFiller(){
   const main=fillerList(state.filler)[0]||"", help=fillerList(state.helpers).filter(n=>n!==main);
-  const extra=[main,...help].filter(n=>n&&!STAFF.includes(n)), names=[...STAFF,...extra];
+  const local=extraStaff();
+  const extra=[...local,main,...help].filter((n,i,a)=>n&&!STAFF.includes(n)&&a.indexOf(n)===i), names=[...STAFF,...extra];
   $("filler").innerHTML=`<option value="">請選擇</option>`+names.map(n=>`<option${n===main?" selected":""}>${esc(n)}</option>`).join("");
   $("filler").value=main;
-  $("helpers").innerHTML=chipHTML(names,help,main?[main]:[]);
+  $("helpers").innerHTML=chipHTML(names,help,main?[main]:[])
+    .replace(/<button type="button" class="chip" data-n="([^"]*)"/g,(m,n)=>local.includes(n)?m.replace('class="chip"','class="chip custom"'):m)
+    +(addingHelper
+      ?`<span class="addrow"><input id="newHelper" type="text" maxlength="10" placeholder="輸入名字" aria-label="新增共同填表人"><button type="button" class="chip" id="newHelperOk">加入</button><button type="button" class="chip" id="newHelperCancel">取消</button></span>`
+      :`<button type="button" class="chip add" id="addHelper">＋ 新增</button>`);
+  if(addingHelper){const i=$("newHelper");i.focus();i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addHelper()}}}
+}
+function addHelper(){
+  const n=($("newHelper").value||"").trim().replace(/[、,，\s]+/g,"");
+  addingHelper=false;
+  if(n){
+    const local=extraStaff();if(!STAFF.includes(n)&&!local.includes(n))saveExtra([...local,n]);
+    const cur=fillerList(state.helpers);
+    if(n!==state.filler&&!cur.includes(n)){state.helpers=[...cur,n].join("、");out();queueSave()}
+  }
+  setFiller();
 }
 $("filler").addEventListener("change",e=>{
   state.filler=e.target.value;
@@ -700,7 +724,10 @@ $("filler").addEventListener("change",e=>{
   setFiller();out();queueSave();
 });
 $("helpers").addEventListener("click",e=>{
-  const b=e.target.closest(".chip");if(!b||b.disabled)return;
+  if(e.target.id==="addHelper"){addingHelper=true;setFiller();return}
+  if(e.target.id==="newHelperOk"){addHelper();return}
+  if(e.target.id==="newHelperCancel"){addingHelper=false;setFiller();return}
+  const b=e.target.closest(".chip");if(!b||b.disabled||!b.dataset.n)return;
   const n=b.dataset.n, cur=fillerList(state.helpers);
   const next=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];
   state.helpers=STAFF.filter(x=>next.includes(x)).concat(next.filter(x=>!STAFF.includes(x))).join("、");
