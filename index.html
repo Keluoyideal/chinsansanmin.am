@@ -163,6 +163,81 @@ th{font-size:.72rem}
 .ovend,.prev{font-size:.72rem}
 .cnt{font-size:.8rem}
 .prog{font-size:.85rem}
+/* ===== 介面改版：只有分頁列固定、區塊可收合、底部進度可點 ===== */
+body{padding-block:0 120px}
+header.top{position:static;padding-block:16px 0;gap:12px;background:none}
+.titlerow{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.titlerow h1{font-size:clamp(1.3rem,5vw,1.55rem);line-height:1.15;white-space:nowrap;flex:none;letter-spacing:0}
+.status{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:3px 10px;line-height:1.4}
+.shift{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px}
+.shift .f{gap:4px}
+.shift .f input,.shift .f select{background:var(--bg);border-color:transparent;height:46px;border-radius:11px;padding:8px 12px}
+.shift .f select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.shift .f input:focus-visible,.shift .f select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+details.helpers{border-top:1px solid var(--line);padding-top:6px}
+details.helpers>summary{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;list-style:none;font-size:.8rem;color:var(--muted)}
+details.helpers>summary::-webkit-details-marker{display:none}
+details.helpers>summary b{flex:1;min-width:0;color:var(--fg);font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.helpers>summary i{font-style:normal;color:var(--accent);font-weight:700;font-size:.85rem;flex:none}
+details.helpers>summary i::after{content:"選擇 ›"}
+details.helpers[open]>summary i::after{content:"收合"}
+details.helpers>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+details.helpers .chips{margin:4px 0 6px}
+.chip{min-height:42px;padding:8px 14px}
+.tabwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-inline:-16px;padding:12px 16px 10px}
+.tabs{border-radius:14px;padding:4px;box-shadow:0 8px 18px -14px rgba(0,0,0,.35)}
+.tabs button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;font-size:.92rem;padding:6px 4px}
+.tabs em{font-style:normal;font-size:.72rem;line-height:1.5;min-width:20px;padding:0 6px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.tabs em:empty{display:none}
+.tabs em.ok{background:none;padding:0;min-width:0}
+.tabs button[aria-selected="true"] em{background:var(--surface);color:var(--accent)}
+.tabs button[aria-selected="true"] em.ok{background:none;color:var(--surface)}
+main>.note:first-child,main>p.note{margin-top:4px}
+section{margin-block:20px}
+h2{font-size:.78rem;letter-spacing:.06em;margin:0 0 6px}
+details.grp{margin-bottom:12px}
+details.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 2px 6px;margin:0}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.gt{font-weight:900;font-size:1rem;display:flex;align-items:center;gap:10px;min-width:0}
+.gt::before{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none;transition:transform .15s}
+details.grp:not([open]) .gt::before{transform:rotate(-45deg)}
+details.grp:not([open]) .gt{color:var(--muted)}
+.group{border-radius:16px}
+.item{padding:13px 14px;min-height:54px}
+.item input{width:24px;height:24px;border-radius:7px;margin-top:0}
+.item.done{background:var(--bg)}
+.item.done span{text-decoration:none}
+.item .who{align-self:center;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.item .who:empty{display:none}
+.item.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,40%{background:var(--accent-soft)}100%{background:var(--surface)}}
+.ghost{min-height:34px}
+.note{border-radius:12px;padding:11px 14px;line-height:1.55}
+.tbar{margin-bottom:10px;align-items:center}
+th{background:var(--bg);padding:10px 4px}
+td{padding:8px 3px}
+td:first-child{padding-top:15px}
+td input{height:42px;border-radius:10px;max-width:58px}
+details.help{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+details.help>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--muted);list-style:none}
+details.help>summary::-webkit-details-marker{display:none}
+details.help>summary::after{content:"＋";margin-left:auto;color:var(--accent);font-weight:700}
+details.help[open]>summary::after{content:"－"}
+details.help .legend{margin:0 0 12px;line-height:1.6}
+textarea{border-radius:12px}
+#out{background:var(--surface)}
+.icebar{position:static;margin:8px 0 0;max-width:none;box-shadow:none;padding:8px 12px}
+.bar{border-top:0;box-shadow:0 -10px 26px -18px rgba(0,0,0,.4);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{gap:12px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;text-align:left;background:none;border:0;padding:6px 2px;margin:0;cursor:pointer;color:var(--fg);font-weight:700;font-size:.9rem;border-radius:10px}
+.prog:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog .meter{grid-column:1/-1;display:block;height:8px;border-radius:4px;margin:0}
+.nexthint{color:var(--accent);font-size:.82rem;font-weight:700;white-space:nowrap}
+.btn{min-height:50px;padding:12px 18px;border-radius:14px;font-size:1rem}
+.warnbar{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.gt::before{transition:none}.item.flash{animation:none}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -170,19 +245,24 @@ th{font-size:.72rem}
 
 
 <div class="wrap">
-  <header>
-    <div class="row"><h1>早班中班Checklist</h1><span class="status" id="status">連線中…</span></div>
-    <div class="fields">
-      <label class="f">日期<input id="date" type="date"></label>
-      <label class="f">主要填表人<select id="filler"></select></label>
-      <div class="f full"><span>共同填表人（可多選）</span><div id="helpers" class="chips" role="group" aria-label="共同填表人"></div></div>
-    </div>
-    <div class="tabs" role="tablist">
-      <button id="t-flow" role="tab" aria-selected="true">每日檢查</button>
-      <button id="t-period" role="tab" aria-selected="false">週／月清潔</button>
-      <button id="t-inv" role="tab" aria-selected="false">物料盤點</button>
+  <header class="top">
+    <div class="titlerow"><h1>早班中班Checklist</h1><span class="status" id="status">連線中…</span></div>
+    <div class="shift">
+      <div class="fields">
+        <label class="f">日期<input id="date" type="date"></label>
+        <label class="f">主要填表人<select id="filler"></select></label>
+      </div>
+      <details class="helpers" id="helpersBox"><summary><span>共同填表人</span><b id="helpersSum">無</b><i aria-hidden="true"></i></summary><div id="helpers" class="chips" role="group" aria-label="共同填表人"></div></details>
     </div>
   </header>
+  <div class="tabwrap">
+    <nav class="tabs" role="tablist">
+      <button id="t-flow" role="tab" aria-selected="true">每日檢查<em id="b-flow"></em></button>
+      <button id="t-period" role="tab" aria-selected="false">週／月清潔<em id="b-period"></em></button>
+      <button id="t-inv" role="tab" aria-selected="false">物料盤點<em id="b-inv"></em></button>
+    </nav>
+    <div class="icebar" id="icebar" role="alert" hidden></div>
+  </div>
 
   <main id="p-flow"></main>
   <main id="p-period" hidden></main>
@@ -202,8 +282,10 @@ th{font-size:.72rem}
         <table><thead><tr><th>品項</th><th>昨日庫存</th><th>今日庫存</th><th>進貨</th></tr></thead><tbody id="cold"></tbody></table>
       </div>
       <div id="coldorder"></div>
+      <details class="help"><summary>填寫說明</summary>
       <p class="legend">原汁只要填退冰使用和進貨，今日庫存＝昨日庫存－退冰＋進貨，會自動算。實際點的數字不同時，按「修正」手動改，清空就回到自動。冷藏常溫的昨日庫存也會自動帶入，今日庫存請連今天的進貨一起算，進貨另外填；今日庫存下方的「用 X」是自動算的使用量，同樣可以按「修正」手動改。</p>
       <p class="legend">品項旁的橘字是叫貨建議，依每週叫貨表計算，僅供參考。鉦旺樂建議一週叫兩次（週日盤點→週一叫、週三盤點→週四叫），其他日子顯示下一次的預估；其他廠商只在叫貨日出現。原汁、鮮奶撐不到下次到貨時會顯示「庫存偏低」。遇國定假日或廠商休息要提早一天叫。</p>
+      </details>
     </section>
     <section>
       <h3>備註</h3>
@@ -217,11 +299,10 @@ th{font-size:.72rem}
 </div>
 
 <div class="bar"><div class="wrap">
-  <div class="prog"><span id="progtxt">0 / 0 完成</span><div class="meter"><i id="meter"></i></div></div>
+  <button type="button" class="prog" id="nextBtn"><span id="progtxt">0 / 0 完成</span><span class="nexthint" id="nexthint">下一項 ›</span><span class="meter"><i id="meter"></i></span></button>
   <button class="btn" id="copy">複製盤點</button>
 </div></div>
 <div class="toast" id="toast" hidden></div>
-<div class="icebar" id="icebar" role="alert" hidden></div>
 <div class="warnbar" id="warnbar" role="alert" hidden></div>
 
 <script>
@@ -328,6 +409,28 @@ let state=blank(), prev=null, saveTimer=null, saving=Promise.resolve();
 function blank(){return{filler:"",helpers:"",memo:"",checks:{},juice:{},cold:{},adj:{base:{},today:{}}}}
 
 // ---------- render flow ----------
+// 分頁上的小數字：還剩幾項必做／盤點還有幾格沒填
+function updateBadges(){
+  const left=gs=>gs.reduce((a,g)=>a+g.items.filter(i=>!state.checks[i[0]]).length,0);
+  const set=(id,n,allDone)=>{const e=$(id);if(!e)return;e.textContent=n?String(n):(allDone?"✓":"");e.className=n?"":"ok"};
+  const fl=FLOW.filter(g=>!g.period), pr=FLOW.filter(g=>g.period);
+  set("b-flow",left(fl.filter(g=>!g.opt)),left(fl)===0);
+  set("b-period",left(pr.filter(g=>!g.opt)),left(pr)===0);
+  set("b-inv",missingFields().filter(m=>m.tab==="inv").length,true);
+}
+// 點底部進度：跳到下一個還沒勾的項目；都勾完就跳到盤點還沒填的格子
+$("nextBtn").onclick=()=>{
+  const it=requiredItems().find(i=>!state.checks[i[0]]);
+  if(it){
+    tab(FLOW.some(g=>g.period&&g.items.includes(it))?"period":"flow");
+    const el=$("c-"+it[0]);
+    if(el){const d=el.closest("details");if(d)d.open=true;const row=el.closest(".item");el.scrollIntoView({block:"center",behavior:"smooth"});row.classList.add("flash");setTimeout(()=>row.classList.remove("flash"),1400)}
+    return;
+  }
+  const m=missingFields()[0];
+  if(m){if(m.tab)tab(m.tab);const el=$(m.el);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>el.focus({preventScroll:true}),350)}return}
+  toast("全部完成，可以複製盤點了");
+};
 function onFlow(ev,fn){["p-flow","p-period"].forEach(id=>$(id).addEventListener(ev,fn))}
 // 補冰塊提醒：網頁開著時，到 11:00、14:00 還沒勾就跳提醒（有開通知的話也會發通知）
 const ICE_TIMES=[["ice11",11],["ice14",14]];
@@ -348,13 +451,14 @@ function renderFlow(){
   // 每日檢查一個分頁；每週、每月清潔另一個分頁
   const part=list=>{let html="",lastH="";list.forEach(g=>{
     if(g.h!==lastH){if(lastH)html+="</section>";html+=`<section><h2>${g.h}</h2>`;lastH=g.h}
-    html+=`<h3 class="gh">${g.t}<span class="ghr"><span class="cnt" data-cnt="${FLOW.indexOf(g)}"></span><button type="button" class="ghost all" data-all="${FLOW.indexOf(g)}"></button></span></h3><div class="group" style="margin-bottom:16px">`;
+    const full=g.items.every(i=>state.checks[i[0]]);
+    html+=`<details class="grp"${full?"":" open"}><summary class="gh"><span class="gt">${g.t}</span><span class="ghr"><span class="cnt" data-cnt="${FLOW.indexOf(g)}"></span><button type="button" class="ghost all" data-all="${FLOW.indexOf(g)}"></button></span></summary><div class="group">`;
     g.items.forEach(([id,a,b])=>{
       const on=!!state.checks[id];
       const cb=(state.adj&&state.adj.checkBy||{})[id];
       html+=`<label class="item${on?" done":""}"><input type="checkbox" id="c-${id}" data-k="${id}"${on?" checked":""}><span>${a}${b?`<small>${b}</small>`:""}</span><em class="who">${on&&cb?esc(cb.by+" "+cb.at):""}</em></label>`;
     });
-    html+="</div>";
+    html+="</div></details>";
   });return html+(lastH?"</section>":"")};
   $("p-flow").innerHTML=`<p class="note" style="margin-top:14px">若遇督導檢查有缺失，責任共同承擔，請互相提醒。</p>`+part(FLOW.filter(g=>!g.period));
   const w=dowNow();
@@ -369,6 +473,7 @@ function needFiller(){if(state.filler)return false;toast("請先選主要填表�
 // 整區完成／取消勾選
 onFlow("click",e=>{
   const b=e.target.closest("[data-all]");if(!b)return;
+  e.preventDefault();
   if(needFiller())return;
   const g=FLOW[+b.dataset.all], full=g.items.every(i=>state.checks[i[0]]);
   g.items.forEach(i=>{if(!!state.checks[i[0]]!==!full)markBy(i[0],!full);state.checks[i[0]]=!full});
@@ -384,7 +489,9 @@ onFlow("change",e=>{
 });
 function progress(){
   const req=requiredItems(), all=req.length, done=req.filter(i=>state.checks[i[0]]).length;
-  $("progtxt").textContent=`${done} / ${all} 完成`;$("meter").style.width=(done/all*100)+"%";
+  $("progtxt").textContent=`${done} / ${all} 完成`;
+  {const h=$("nexthint");if(h)h.textContent=all-done?"下一項 ›":(missingFields().length?"去盤點 ›":"全部完成");}
+  updateBadges();$("meter").style.width=(done/all*100)+"%";
   const locked=done<all;$("copy").classList.toggle("locked",locked);$("copy").textContent=locked?"🔒 複製盤點":"複製盤點";
   if(!locked)hideWarn();
   document.querySelectorAll("[data-cnt]").forEach(el=>{
@@ -662,7 +769,8 @@ function showUpdated(){
   const d=new Date(t), now=new Date(), hm=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
   el.textContent="最後更新 "+(d.toDateString()===now.toDateString()?hm:`${d.getMonth()+1}/${d.getDate()} ${hm}`);
 }
-function out(){
+function out(){out0();updateBadges()}
+function out0(){
   const f=a=>a===undefined||a===""?"0":a;
   let s=`‼️每日店內物料盤點\n日期：${(()=>{const v=$("date").value,d=new Date(v+"T00:00");return `${+v.slice(5,7)}/${+v.slice(8,10)} (${"日一二三四五六"[d.getDay()]})`})()}\n填表人：${[state.filler,state.helpers].filter(Boolean).join("、")}\n\n1.原汁（今日庫存/退冰使用/進貨）\n`;
   JUICE.forEach(n=>{const a=state.juice[n]||[];s+=`${n} ${f(a[0])}/${f(a[1])}/${f(a[2])}\n`});
@@ -701,6 +809,7 @@ function setFiller(){
   const extra=[...local,main,...help].filter((n,i,a)=>n&&!STAFF.includes(n)&&a.indexOf(n)===i), names=[...STAFF,...extra];
   $("filler").innerHTML=`<option value="">請選擇</option>`+names.map(n=>`<option${n===main?" selected":""}>${esc(n)}</option>`).join("");
   $("filler").value=main;
+  {const hs=$("helpersSum");if(hs)hs.textContent=help.length?help.join("、"):"無";}
   $("helpers").innerHTML=chipHTML(names,help,main?[main]:[])
     .replace(/<button type="button" class="chip" data-n="([^"]*)"/g,(m,n)=>local.includes(n)?m.replace('class="chip"','class="chip custom"'):m)
     +(addingHelper
